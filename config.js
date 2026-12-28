@@ -1,8 +1,5 @@
-// THE ONLY FILE YOU NEED TO EDIT when something is released.
-// Paste a download link between the quotes. While a link is empty, the site shows "Coming soon".
+// The site finds your newest downloads by itself. You only need this file if the repository or a release tag changes.
 window.YEARIS = {
-  launcher: {
-    windows: { url: "", version: "" },   // example url: "https://github.com/YOUR-NAME/YOUR-REPO/releases/latest/download/Yearis-Launcher.exe"
-    android: { url: "", version: "" }    // example url: "https://github.com/YOUR-NAME/YOUR-REPO/releases/latest/download/Yearis-Launcher.apk"
-  }
+  repo: "YearisDevTeam/YearisWebsite",
+  tags: { orun: "MOBA", concord: "RTS", launcher: "launcher" }
 };
