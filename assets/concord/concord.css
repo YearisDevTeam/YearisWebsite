@@ -1,0 +1,86 @@
+/* The Broken Concord module. Loads after assets/style.css and uses its colours and fonts. Every class starts with bc- */
+.bc{--stone:#17404f;--night:#0a1a2b;--parch:#f3e7c6}
+.bc-hero{position:relative;background:var(--tone);color:#fff}
+.bc-hero video,.bc-hero .poster{display:block;width:100%;height:clamp(360px,72vh,860px);object-fit:cover}
+.bc-hero .plate .dl{gap:14px 18px}.bc .dl{align-items:flex-start}.bc .wrap .dl small{color:var(--soft)}
+.bc .btn.line{background:none;color:inherit;clip-path:none;border:2px solid currentColor;padding-inline:22px}.bc .btn.line:hover{background:#ffffff1c}
+.bc-still{position:absolute;right:16px;top:16px;z-index:2;border:0;background:#0b3440d9;color:#fff;min-height:44px;padding:6px 16px;font-size:16px;font-weight:500}
+/* prologue */
+.bc-tale{background:var(--night);color:#f4f1e4}
+.bc-stage{position:relative;height:min(56.25vw,86vh);min-height:430px;overflow:hidden;isolation:isolate}
+.bc-stage .lay{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:transform,opacity}
+.bc-stage canvas{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.bc-stage::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(#0a1a2b00,#0a1a2be6);z-index:2;pointer-events:none}
+.bc-say{position:absolute;z-index:5;left:var(--pad);right:var(--pad);bottom:104px;text-align:center;font:600 clamp(26px,3.7vw,52px)/1.12 "Grenze Gotisch",serif;text-wrap:balance;text-shadow:0 2px 18px #000a}
+.bc-ctl{position:absolute;z-index:6;left:0;right:0;bottom:26px;display:flex;justify-content:center;gap:10px}
+.bc-ctl button{border:0;background:#0b3440d9;color:#fff;min-height:48px;padding:8px 20px;font-weight:500}.bc-ctl button:hover{background:#15505f}
+.bc-ctl .main{background:var(--gold);color:#2b1c00;font-weight:700}.bc-ctl .main:hover{background:#ffd578}
+/* training */
+.bc-train{background:#1f3a2a;color:#f1f6ea}
+.bc-trainer{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0;margin-top:34px;background:#14281d}
+.bc-figure{position:relative;min-height:470px;display:grid;place-items:end center;background:radial-gradient(60% 24% at 50% 90%,#0009,#0000),linear-gradient(#5d8f86,#bcc69a 62%,#5a7a3c 62.4%,#38562a)}
+.bc-figure .bc-s{width:min(100%,370px);margin-bottom:22px}
+.bc-card{padding:28px 30px 32px}
+.bc-card h3{font-size:clamp(34px,3.6vw,46px)}
+.bc-card dl{display:flex;flex-wrap:wrap;gap:8px 30px;margin:16px 0}.bc-card dt{font-size:16px;opacity:.8}.bc-card dd{font-weight:700;font-size:20px}
+.bc-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.bc-tabs button{display:flex;align-items:center;gap:10px;border:2px solid #9db892;background:none;color:inherit;min-height:52px;padding:5px 18px 5px 10px;font-weight:500}
+.bc-tabs img{width:30px;height:35px}
+.bc-tabs button:hover{background:#ffffff14}.bc-tabs button[aria-pressed=true],.bc-tabs button[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:#2b1c00;font-weight:700}
+.bc-schools{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:22px}
+.bc-schools button{border:0;border-bottom:5px solid #0000;background:#24452f;color:inherit;padding:8px 8px 12px;font-weight:500;line-height:1.2}
+.bc-schools button:hover{background:#2d5539}.bc-schools button[aria-pressed=true]{background:#3a6647;border-bottom-color:var(--gold)}
+.bc-schools small{display:block;font-size:16px;opacity:.82;font-weight:400}
+/* sprites cut from the sheets */
+.bc-s,.bc-b,.bc-l,.bc-k{display:block;background-repeat:no-repeat}
+.bc-s{aspect-ratio:5/6;background-size:900% 100%}
+.bc-b{aspect-ratio:9/8;background-size:400% 400%}
+.bc-l{aspect-ratio:1;background-image:url(img/legends.webp);background-size:800% 500%}
+.bc-k{width:64px;height:64px;flex:none;background-image:url(img/skills.webp);background-size:2000% 1000%}
+/* realms */
+.bc-realms{background:var(--tone);color:#fff;--tone:#1f4a6b;transition:background .3s}
+.bc-panel{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0;margin-top:26px;background:#0003}
+.bc-film{position:relative;background:var(--night)}.bc-film video{display:block;width:100%;height:100%;min-height:320px;object-fit:cover;aspect-ratio:16/9}
+.bc-film div{position:absolute;left:0;bottom:0;display:flex}.bc-film button{border:0;background:#0b3440d9;color:#fff;min-height:46px;padding:6px 18px;font-weight:500}.bc-film button[aria-pressed=true]{background:var(--gold);color:#2b1c00;font-weight:700}
+.bc-text{padding:28px 32px}.bc-text h3{font-size:42px}.bc-text dl{display:grid;gap:14px;margin:20px 0}.bc-text dt{font-weight:700}.bc-text dd{line-height:1.4}
+/* day and night */
+.bc-dn{position:relative;overflow:hidden;--x:50%;background:var(--night)}
+.bc-dn img{width:100%;height:min(56.25vw,88vh);object-fit:cover}.bc-dn img+img{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x))}
+.bc-dn i{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:var(--gold);pointer-events:none}
+.bc-dn i::after{content:"";position:absolute;left:50%;top:50%;width:46px;height:64px;transform:translate(-50%,-50%);background:var(--gold);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.bc-dn input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}.bc-dn input:focus-visible+i{outline:3px solid #fff;outline-offset:3px}
+.bc-dntext{background:var(--night);color:#e9eef2}
+/* this week */
+.bc-week{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 22px;margin-top:34px}
+.bc-week h3{display:flex;align-items:center;gap:10px;margin-bottom:12px}.bc-week h3 img{width:28px}
+.bc-week ul{display:grid;gap:10px}.bc-week a{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center;text-decoration:none;line-height:1.25}
+.bc-week b{display:block;font:600 23px/1.05 "Grenze Gotisch",serif}.bc-week a:hover b{text-decoration:underline;text-decoration-thickness:2px}
+/* pictures */
+.bc-shots{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;background:var(--night)}
+.bc-shots button{position:relative;grid-column:span 4;border:0;padding:0;background:none;overflow:hidden;aspect-ratio:16/9}
+.bc-shots button.big{grid-column:span 6}.bc-shots img{width:100%;height:100%;object-fit:cover}
+.bc-shots button:hover img{filter:brightness(1.12)}.bc-shots button:focus-visible{outline-offset:-5px}
+.bc-box{border:0;padding:0;background:var(--night);color:#fff;max-width:min(96vw,1500px);max-height:96vh;width:100%}
+.bc-box::backdrop{background:#04101bdd}.bc-box img,.bc-box video{display:block;width:100%;max-height:82vh;object-fit:contain;background:#000}
+.bc-box .row{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px}.bc-box button{border:0;background:#15505f;color:#fff;min-height:46px;padding:6px 18px;font-weight:500}
+/* codex */
+.bc-codex .wikitop{background:#1f4a6b;color:#fff}.bc-codex .wikitop .sub a{background:#17394f;color:#e8f0f2}.bc-codex .wikitop .sub a:hover{background:#245a80}.bc-codex .wikitop .sub a[aria-current]{background:var(--mist);color:var(--ink)}
+.bc-codex .search input{border-color:var(--gold);color:var(--ink)}
+.bc-pick{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px}.bc-pick button{display:flex;align-items:center;gap:10px;border:2px solid var(--line);background:var(--white);min-height:50px;padding:5px 16px 5px 9px;font-weight:500}.bc-pick img{width:28px;height:33px}
+.bc-pick button:hover{border-color:var(--sea)}.bc-pick button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.bc-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:26px 16px}
+.bc-list a{text-decoration:none;line-height:1.25}.bc-list b{display:block;font:600 23px/1.05 "Grenze Gotisch",serif;margin:10px 0 3px}.bc-list span{font-size:16px;color:var(--soft)}.bc-list a:hover b{text-decoration:underline;text-decoration-thickness:2px}
+.bc-plinth{background:linear-gradient(#a9c9c2,#d5dfbf 70%,#86a062 70.3%,#6d8a4c);padding:14px 14px 10px}
+.bc-list .bc-s{max-width:190px;margin:auto}
+.bc-codex .entry .bc-plinth{padding:26px 30px 20px}
+.bc-codex .skills{grid-template-columns:1fr}.bc-codex .skills>div{display:flex;gap:18px;align-items:flex-start}
+.bc-up{display:block;margin-top:4px;color:#ffe3a3}
+.bc-dmg{border-collapse:collapse;width:100%;margin-top:16px}.bc-dmg th,.bc-dmg td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line)}.bc-dmg th{font-weight:700}.bc-dmg .up{color:#0b6a5f;font-weight:700}.bc-dmg .dn{color:var(--dusk);font-weight:700}
+.bc-scroll{overflow-x:auto}
+.bc-guide{columns:2;column-gap:60px;margin-top:26px}.bc-guide article{break-inside:avoid;padding-bottom:30px}.bc-guide h3{margin-bottom:6px}
+.bc-guide kbd,.bc-keys kbd{font:500 16px/1 "Alegreya Sans",sans-serif;border:2px solid var(--line);border-bottom-width:4px;background:var(--white);padding:3px 8px;white-space:nowrap}
+.bc-keys{width:100%;border-collapse:collapse;margin-top:14px}.bc-keys td{padding:11px 0;border-bottom:1px solid var(--line);vertical-align:top}.bc-keys td:first-child{width:44%;padding-right:16px}
+.bc-path{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:8px}.bc-path a{font-weight:700}
+@media(max-width:1080px){.bc-week{grid-template-columns:1fr 1fr}.bc-panel{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.bc-trainer{grid-template-columns:minmax(0,1fr)}.bc-figure{min-height:350px}.bc-figure .bc-s{width:min(80%,280px)}.bc-shots button,.bc-shots button.big{grid-column:span 6}.bc-guide{columns:1}.bc-hero .btn,.bc .btn.line{width:100%}.bc-list{grid-template-columns:1fr 1fr}.bc-say{bottom:96px}.bc-ctl{bottom:20px}.bc-text{padding:24px 20px}.bc-card{padding:24px 20px}.bc-tabs button{flex:1 1 44%}.bc-dn img{height:64vw;min-height:300px}}
+@media(max-width:520px){.bc-week{grid-template-columns:1fr}.bc-week ul{grid-template-columns:1fr}.bc-shots button.big{grid-column:span 12}}

@@ -1,20 +1,22 @@
 # Tales of Yearis website
 
-A static site for GitHub Pages. No build step.
-
-## Update the site
-
-Choose **Add file > Upload files**, drag in everything inside this folder (not the folder itself) and commit. Files with the same name are replaced.
+A static site for GitHub Pages, by YearisDev Studio. No build step.
 
 ## Release a new game version
 
-Edit the release (tag `MOBA` or `RTS`), attach the new file, delete the old one and update the release. The website finds the newest .exe and .apk by itself. Keep the version number in the file name, for example `5.40.0`.
+Edit the release (tag `MOBA` for Legends of Orun, `RTS` for The Broken Concord), attach the new file, delete the old one and update the release. The website offers the newest .exe and .apk it finds there. Never attach a Dev Setup.
 
-When Yearis Launcher is ready, make a release with the tag `launcher`. Its download buttons then appear on the home page.
+## Update a game page
 
-## Edit the text
+Ask the game chat for a new export and replace its files:
 
-- Wiki (legends, factions, history, lore): `assets/yearis-data.js`
-- Game pages: the matching `.html` file
+- Legends of Orun: `legends-of-orun.html`, `orun-codex.html` and the `orun` folder
+- The Broken Concord: `the-broken-concord.html`, `broken-concord-codex.html` and the `assets/concord` folder
+
+The wiki uses the portraits in `orun/img`.
+
+## Edit the wiki
+
+Legends, factions, history and lore are in `assets/yearis-data.js`.
 
 Fonts: Grenze Gotisch and Alegreya Sans, both under the SIL Open Font License.

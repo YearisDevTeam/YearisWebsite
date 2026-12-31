@@ -1,7 +1,7 @@
 {
 const L = window.LORE, view = document.getElementById('view'), q = document.getElementById('q');
 const realm = id => L.realms.find(r => r.id === id), legend = id => L.legends.find(l => l.id === id);
-const face = L.face, land = id => `assets/realms/${id}.webp`;
+const face = L.face, land = id => { const c = (L.realms.find(r => r.id === id) || {}).concord; return c ? `assets/concord/img/village-${c}.webp` : `assets/realms/${id}.webp`; };
 const card = l => `<li><a href="#legend-${l.id}">${face(l.id)}<b>${l.name}</b><span>${l.pos[0]}, ${realm(l.realm).name.split(',')[0]}</span></a></li>`;
 const mini = ids => `<div class="mini">${ids.map(legend).map(l => `<a href="#legend-${l.id}">${face(l.id)}${l.name}</a>`).join('')}</div>`;
 const realmCard = r => `<a href="#faction-${r.id}"><img src="${land(r.id)}" alt="" width="1200" height="560" loading="lazy"><b>${r.name}</b>${r.line}</a>`;
@@ -13,7 +13,7 @@ let fc = 'All', fr = 'All', ff = 'All';
 
 const pages = {
   legends() {
-    view.innerHTML = `<h2>Legends</h2><p class="lead" style="margin-top:12px">The ${L.legends.length} champions of Legends of Orun.</p>
+    view.innerHTML = `<h2>Legends</h2><p class="lead" style="margin-top:12px">The ${L.legends.length} champions of Legends of Orun. ${L.legends.filter(l => l.concord).length} of them also fight in The Broken Concord.</p>
       <div class="filters"><label>Continent<select id="fc"><option>All</option>${opts(conts)}</select></label><label>Role<select id="fr"><option>All</option>${opts(['Carry', 'Mid', 'Offlane', 'Soft support', 'Hard support'])}</select></label><label>Faction<select id="ff"><option value="All">All</option>${L.realms.map(r => `<option value="${r.id}">${r.name}</option>`).join('')}</select></label></div><p class="hint" id="n" aria-live="polite" style="margin-bottom:18px"></p><ul class="grid" id="list"></ul>`;
     const a = document.getElementById('fc'), b = document.getElementById('fr'), c = document.getElementById('ff'); a.value = fc; b.value = fr; c.value = ff;
     const draw = () => { fc = a.value; fr = b.value; ff = c.value; const r = L.legends.filter(l => (fc === 'All' || realm(l.realm).cont === fc) && (fr === 'All' || l.pos.includes(fr)) && (ff === 'All' || l.realm === ff)); document.getElementById('n').textContent = r.length === 1 ? '1 legend' : r.length + ' legends'; document.getElementById('list').innerHTML = r.map(card).join('') || '<li style="grid-column:1/-1">No legend matches these filters. Set one of them back to All.</li>'; };
@@ -21,11 +21,10 @@ const pages = {
   },
   legend(id) {
     const l = legend(id); if (!l) return pages.legends(); const r = realm(l.realm), kin = L.legends.filter(x => x.realm === l.realm && x !== l).map(x => x.id), riv = L.rivals[id];
-    const rts = Object.values(L.homes).some(h => h.includes(id));
-    view.innerHTML = `<a class="back" href="#legends">All legends</a><div class="entry" style="--tone:${r.color}">${face(id, 'Portrait of ' + l.name)}<div><h2>${l.full}</h2><p>${l.title}</p>
-      <dl class="facts2"><div><dt>Faction</dt><dd><a href="#faction-${r.id}">${r.name}</a>${l.note ? ` (${l.note})` : ''}</dd></div><div><dt>Continent</dt><dd>${r.cont}</dd></div><div><dt>Role</dt><dd>${l.pos.join(' or ')}</dd></div><div><dt>Appears in</dt><dd><a href="legends-of-orun.html">Legends of Orun</a>${rts ? ', <a href="the-broken-concord.html">The Broken Concord</a>' : ''}</dd></div></dl>
+    view.innerHTML = `<a class="back" href="#legends">All legends</a><div class="entry" style="--tone:${r.color}"><div class="hero">${face(id, 'Portrait of ' + l.name, 'figure')}</div><div><h2>${l.full}</h2><p>${l.title}</p>
+      <dl class="facts2"><div><dt>Faction</dt><dd><a href="#faction-${r.id}">${r.name}</a>${l.note ? ` (${l.note})` : ''}</dd></div><div><dt>Continent</dt><dd>${r.cont}</dd></div><div><dt>Role</dt><dd>${l.pos.join(' or ')}</dd></div><div><dt>Appears in</dt><dd><a href="legends-of-orun.html">Legends of Orun</a>${l.concord ? ', <a href="the-broken-concord.html">The Broken Concord</a>' : ''}</dd></div></dl>
       <blockquote>“${l.quote}”</blockquote><p class="prose">${l.story}</p>
-      <div class="block"><h3>Skills</h3><dl class="skills"><div><dt>${l.passive[0]} <span>Passive</span></dt><dd>${l.passive[1]}</dd></div>${l.skills.map((s, i) => `<div><dt>${s[0]} <span>${i === 3 ? 'Ultimate, R' : 'QWE'[i]}</span></dt>${s[1] ? `<dd>${s[1]}</dd>` : ''}</div>`).join('')}</dl></div>
+      <div class="block"><h3>Skills and builds</h3><p class="prose">Every skill, skin and number is in the codex of the game.</p><div class="dl"><a class="btn quiet" href="orun-codex.html#legend-${id}">Open the Codex of Orun</a>${l.concord ? `<a class="btn quiet" href="broken-concord-codex.html#legend-${l.concord}">Open the Codex of the Concord</a>` : ''}</div></div>
       ${riv ? `<div class="block"><h3>Rivals</h3>${mini(riv)}</div>` : ''}${kin.length ? `<div class="block"><h3>From the same faction</h3>${mini(kin)}</div>` : ''}</div></div>`;
     return l.name;
   },
@@ -36,7 +35,7 @@ const pages = {
     const r = realm(id); if (!r) return pages.factions(); const f = [['Continent', r.cont], ['People', r.kind || 'Humans'], [r.id === 'withered' ? 'Location' : 'Seat of power', r.seat], ['Ruler', r.ruler], ['Belief', r.creed], ['Stance', r.stance]].filter(x => x[1]);
     view.innerHTML = `<a class="back" href="#factions">All factions</a><img class="vista" src="${land(id)}" alt="Landscape of ${r.name}" width="1200" height="560"><h2>${r.name}</h2><p class="lead" style="margin-top:10px">${r.line}</p>
       <dl class="facts2">${f.map(x => `<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl><div class="prose">${r.text.map(t => `<p>${t}</p>`).join('')}</div>
-      ${r.rts ? `<div class="block"><h3>In The Broken Concord</h3><p class="prose">${r.rts.style}</p><dl class="defs" style="margin-top:22px"><div><dt>Led by</dt><dd>${r.rts.led.length > 1 ? r.rts.led.slice(0, -1).join(', ') + ' and ' + r.rts.led.at(-1) : r.rts.led[0]}</dd></div><div><dt>Strength</dt><dd>${r.rts.passive}</dd></div><div><dt>Superweapon: ${r.rts.weapon}</dt><dd>${r.rts.effect}</dd></div><div><dt>War Rites</dt><dd>${r.rts.rite}</dd></div><div><dt>${r.rts.special[0]}</dt><dd>${r.rts.special[1]}</dd></div><div><dt>Riders and siege</dt><dd>Rides ${r.rts.mount}. ${r.rts.siege[0]}: ${r.rts.siege[1].toLowerCase()}.</dd></div></dl></div>` : ''}
+      ${r.concord ? `<div class="block"><h3>Play as ${r.name}</h3><p class="prose">Lead this realm in The Broken Concord. Its soldiers, buildings and superweapon are in the codex.</p><div class="dl"><a class="btn quiet" href="broken-concord-codex.html#realm-${r.concord}">Open the Codex of the Concord</a></div></div>` : ''}
       <div class="block"><h3>Legends</h3>${mini(L.legends.filter(l => l.realm === id).map(l => l.id))}</div>`;
     return r.name;
   },
@@ -55,8 +54,8 @@ const pages = {
 };
 const find = t => {
   t = t.toLowerCase(); const has = (...x) => x.flat().join(' ').toLowerCase().includes(t);
-  const a = L.legends.filter(l => has(l.full, l.title, l.pos, l.skills.flat(), l.passive, realm(l.realm).name, l.story)), b = L.realms.filter(r => has(r.name, r.kind || '', r.cont, r.seat, r.ruler || '', r.creed, r.text)), c = L.history.filter(h => has(h.slice(0, 3))), d = L.lore.filter(x => has(x[1], x[2]));
-  view.innerHTML = `<h2>Search results</h2>` + (a.length + b.length + c.length + d.length ? '' : `<p class="lead" style="margin-top:14px">Nothing in the wiki matches that. Try a legend, a realm or a skill name.</p>`)
+  const a = L.legends.filter(l => has(l.full, l.title, l.pos, realm(l.realm).name, l.story)), b = L.realms.filter(r => has(r.name, r.kind || '', r.cont, r.seat, r.ruler || '', r.creed, r.text)), c = L.history.filter(h => has(h.slice(0, 3))), d = L.lore.filter(x => has(x[1], x[2]));
+  view.innerHTML = `<h2>Search results</h2>` + (a.length + b.length + c.length + d.length ? '' : `<p class="lead" style="margin-top:14px">Nothing in the wiki matches that. Try a legend, a realm or a place. For skills and items, search the <a href="orun-codex.html">Codex of Orun</a>.</p>`)
     + (a.length ? `<div class="block"><h3>Legends</h3><ul class="grid">${a.map(card).join('')}</ul></div>` : '') + (b.length ? `<div class="block"><h3>Factions</h3><div class="realms">${b.map(realmCard).join('')}</div></div>` : '')
     + (c.length ? `<div class="block prose"><h3>World history</h3>${c.map(h => `<p><a href="#history"><strong>${h[1]}</strong></a> (${h[0]}). ${h[2]}</p>`).join('')}</div>` : '') + (d.length ? `<div class="block prose"><h3>Lore</h3>${d.map(x => `<p><a href="#lore"><strong>${x[1]}</strong></a>. ${x[2]}</p>`).join('')}</div>` : '');
 };
